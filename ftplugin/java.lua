@@ -14,7 +14,7 @@ if vim.fn.has("mac") == 1 and vim.fn.system("uname -m"):match("arm64") then
 end
 
 -- 2. Project-specific workspace directory
-local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":p:t")
+local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
 local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspace/" .. project_name
 
 -- Ensure workspace directory exists
@@ -39,6 +39,11 @@ local cmd = {
   "-configuration", path_to_config,
   "-data", workspace_dir,
 }
+
+-- Without a Mason install, use the jdtls wrapper on PATH (e.g. from Homebrew)
+if path_to_launcher == "" then
+  cmd = { "jdtls", "--jvm-arg=-Xmx4G", "--jvm-arg=-Xms1G", "-data", workspace_dir }
+end
 
 -- 4. LSP Configuration
 local config = {

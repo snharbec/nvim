@@ -80,7 +80,8 @@ sessions.setup({
 
 local function get_session_name()
   local cwd = vim.fn.getcwd()
-  return cwd:gsub("[/\\]", "_"):gsub(":", "_"):gsub("%.", "_")
+  -- Parentheses drop gsub's second return value (the match count)
+  return (cwd:gsub("[/\\]", "_"):gsub(":", "_"):gsub("%.", "_"))
 end
 
 vim.api.nvim_create_autocmd("VimEnter", {
@@ -88,11 +89,12 @@ vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
     if vim.fn.argc() > 0 then return end
     local session_name = get_session_name()
-    local session_file = session_dir .. "/" .. session_name .. ".vim"
+    local session_file = session_dir .. "/" .. session_name
     if vim.fn.filereadable(session_file) == 1 then
       vim.schedule(function()
         local choice = vim.fn.confirm("Restore session for " .. vim.fn.getcwd() .. "?", "&Yes\n&No", 1)
-        if choice == 1 then sessions.read(session_name) end
+        -- Reading wipes all buffers; wait a tick so ui2 can close the confirm dialog first
+        if choice == 1 then vim.schedule(function() sessions.read(session_name) end) end
       end)
     end
   end,

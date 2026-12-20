@@ -146,11 +146,14 @@ vim.opt.isfname:append({ "32" })
 
 -- Experimental UI2: floating cmdline and messages
 vim.opt.cmdheight = 0
+-- Since Neovim 0.13 the message timeout (ms) and cmdline height (%) live in 'messagesopt'
+vim.opt.messagesopt:append({ "maxheight:50", "timeout:5000" })
 require("vim._core.ui2").enable({
   enable = true,
   msg = {
     targets = {
-      [""] = "msg",
+      -- Keys are Lua patterns matched against message IDs, so "" would match everything
+      default = "msg",
       empty = "cmd",
       bufwrite = "msg",
       confirm = "cmd",
@@ -159,6 +162,7 @@ require("vim._core.ui2").enable({
       echomsg = "msg",
       echoerr = "pager",
       completion = "cmd",
+      ["nvim%.completion"] = "cmd",
       list_cmd = "pager",
       lua_error = "pager",
       lua_print = "msg",
@@ -177,15 +181,11 @@ require("vim._core.ui2").enable({
       wmsg = "msg",
       typed_cmd = "cmd",
     },
-    cmd = {
-      height = 0.5,
-    },
     dialog = {
       height = 0.5,
     },
     msg = {
       height = 0.3,
-      timeout = 5000,
     },
     pager = {
       height = 0.5,

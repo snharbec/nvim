@@ -29,7 +29,11 @@ local capabilities = ok and cmp_nvim_lsp.default_capabilities() or vim.lsp.proto
 
 -- Configure LSP servers using the new native API (Neovim 0.11+)
 -- This avoids the deprecated lspconfig.setup() framework
+-- nvim-lspconfig is not loaded, so cmd/filetypes/root_markers must be set here
 vim.lsp.config("lua_ls", {
+  cmd = { "lua-language-server" },
+  filetypes = { "lua" },
+  root_markers = { { ".luarc.json", ".luarc.jsonc" }, { ".stylua.toml", "stylua.toml" }, ".git" },
   capabilities = capabilities,
   settings = {
     Lua = {
@@ -45,9 +49,17 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-vim.lsp.config("bashls", { capabilities = capabilities })
+vim.lsp.config("bashls", {
+  cmd = { "bash-language-server", "start" },
+  filetypes = { "bash", "sh" },
+  root_markers = { ".git" },
+  capabilities = capabilities,
+})
 
 vim.lsp.config("markdown_oxide", {
+  cmd = { "markdown-oxide" },
+  filetypes = { "markdown" },
+  root_markers = { ".git", ".obsidian", ".moxide.toml" },
   capabilities = vim.tbl_deep_extend("force", capabilities, {
     workspace = { didChangedWatchedFiles = { dynamicRegistration = true } },
   }),
@@ -63,6 +75,7 @@ vim.lsp.config("harper_ls", {
 })
 
 vim.lsp.config("perlnavigator", {
+  cmd = { "perlnavigator" },
   capabilities = capabilities,
   filetypes = { "perl" },
   root_markers = { ".git", "libs" },
