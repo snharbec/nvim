@@ -145,7 +145,7 @@
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
     "nvim": {
-      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
+      "rev": "df22a7035ee14966a4d3ed0af104d302d3c73a30",
       "src": "https://github.com/catppuccin/nvim"
     },
     "nvim-autopairs": {
@@ -173,8 +173,8 @@
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
-      "rev": "f603a2f4da48728f80257fb5fbb90145fd1dc173",
-      "src": "https://github.com/nvim-tree/nvim-tree.lua"
+      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-context": {
       "rev": "8decd73460d26ef0a0befb745d022dd1fc2c38b8",
